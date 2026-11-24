@@ -15,3 +15,7 @@ Inquiry submission requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on th
 The inquiry form stores submissions in Supabase. It does not send email notifications yet. Configure the two server variables in the hosting provider before enabling submissions. A hidden honeypot provides basic bot filtering; add a managed challenge or server side rate limiting before expecting significant public traffic.
 
 The privacy and terms pages are drafts that need legal review. The public site domain and hosting provider are not recorded in this repository yet. Set those before adding canonical URLs, a sitemap or production deployment settings.
+
+## Deployment
+
+The application uses TanStack Start server rendering and server functions. `vite.config.ts` includes Nitro for a compatible server deployment; a static only host cannot run the inquiry function. Configure the Supabase server variables in the hosting provider before enabling submissions.

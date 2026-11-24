@@ -10,18 +10,11 @@ export function InfinityLine({
 }) {
   return (
     <svg viewBox="0 0 800 300" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="lia-inf" x1="200" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="var(--indigo)" />
-          <stop offset="0.5" stopColor="var(--violet-soft)" />
-          <stop offset="1" stopColor="var(--indigo)" />
-        </linearGradient>
-      </defs>
       <path d={PATH} fill="none" stroke="var(--border)" strokeWidth="18" strokeOpacity="0.5" />
       <path
         d={PATH}
         fill="none"
-        stroke="url(#lia-inf)"
+        stroke="var(--violet-soft)"
         strokeWidth="3"
         strokeLinecap="round"
         pathLength={1}
