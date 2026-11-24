@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { inquirySchema } from "./inquiry";
 
 export const submitInquiry = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => inquirySchema.parse(d))
+  .validator((d: unknown) => inquirySchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("project_inquiries").insert({

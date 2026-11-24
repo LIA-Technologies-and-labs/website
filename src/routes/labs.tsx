@@ -4,16 +4,40 @@ import { Eyebrow, SecondaryLink } from "@/components/site/Section";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/labs")({
-  head: () => pageHead("LIA Labs", "Exploring ideas at the intersection of software, intelligence and emerging technology."),
+  head: () =>
+    pageHead(
+      "LIA Labs",
+      "Exploring ideas at the intersection of software, intelligence and emerging technology.",
+    ),
   component: Labs,
 });
 
 const blocks = [
-  { k: "FOCUS", t: "Our Focus", b: "Applied AI, intelligent agents and software designed around the people who use it." },
-  { k: "EXPERIMENTS", t: "Experiments", b: "Small, fast explorations that test an idea before it grows into something larger." },
-  { k: "RESEARCH", t: "Research Interests", b: "How intelligent systems can support human decisions, and how interfaces should adapt to them." },
-  { k: "PROTOTYPES", t: "Prototypes", b: "Working proofs of concept. Our first prototypes will appear here once they are ready to share." },
-  { k: "PRODUCTS", t: "Future Products", b: "Original software that grows out of our experiments. Nothing to announce yet." },
+  {
+    k: "FOCUS",
+    t: "Our Focus",
+    b: "Applied AI, intelligent agents and software designed around the people who use it.",
+  },
+  {
+    k: "EXPERIMENTS",
+    t: "Experiments",
+    b: "Small, fast explorations that test an idea before it grows into something larger.",
+  },
+  {
+    k: "RESEARCH",
+    t: "Research Interests",
+    b: "How intelligent systems can support human decisions, and how interfaces should adapt to them.",
+  },
+  {
+    k: "PROTOTYPES",
+    t: "Prototypes",
+    b: "Working proofs of concept. Our first prototypes will appear here once they are ready to share.",
+  },
+  {
+    k: "PRODUCTS",
+    t: "Future Products",
+    b: "Original software that grows out of our experiments. Nothing to announce yet.",
+  },
 ];
 
 function Labs() {

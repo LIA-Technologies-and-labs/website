@@ -67,6 +67,7 @@
   --color-violet-soft: var(--violet-soft);
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Instrument Serif", Georgia, serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -93,14 +94,14 @@
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.21 0.006 285.885);
   --accent-foreground: oklch(0.985 0 0);
-  --violet: oklch(0.606 0.25 292.717);
-  --indigo: oklch(0.585 0.233 277.117);
-  --violet-soft: oklch(0.811 0.111 293.571);
+  --violet: oklch(0.71 0.11 70);
+  --indigo: oklch(0.71 0.11 70);
+  --violet-soft: oklch(0.84 0.08 75);
   --destructive: oklch(0.637 0.237 25.331);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.274 0.006 286.033);
   --input: oklch(0.274 0.006 286.033);
-  --ring: oklch(0.606 0.25 292.717);
+  --ring: oklch(0.84 0.08 75);
   --chart-1: oklch(0.606 0.25 292.717);
   --chart-2: oklch(0.585 0.233 277.117);
   --chart-3: oklch(0.705 0.015 286.067);
@@ -128,29 +129,86 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  ::selection { background: color-mix(in oklab, var(--violet) 40%, transparent); }
-  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--violet) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 @utility grid-lines {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--border) 70%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--border) 70%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 64px 64px;
 }
 
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
-@utility animate-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s cubic-bezier(.65,0,.35,1) forwards; }
-@utility animate-travel { animation: travel 9s linear infinite; }
-@utility animate-rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@utility animate-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@utility animate-travel {
+  animation: travel 9s linear infinite;
+}
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .animate-draw { animation: none; stroke-dashoffset: 0; }
-  .animate-travel, .animate-rise { animation: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .animate-travel,
+  .animate-rise {
+    animation: none;
+  }
 }

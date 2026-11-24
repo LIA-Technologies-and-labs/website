@@ -10,7 +10,13 @@ export const serviceOptions = [
   "Not sure yet",
 ] as const;
 
-const optional = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
+const optional = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .transform((v) => (v ? v : undefined));
 
 export const inquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your name").max(120),

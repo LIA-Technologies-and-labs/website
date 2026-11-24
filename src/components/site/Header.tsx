@@ -54,7 +54,12 @@ export function Header() {
       {open && (
         <nav className="border-t border-border px-6 pb-6 md:hidden" aria-label="Mobile">
           {[{ to: "/", label: "Home" } as const, ...nav].map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-lg">
+            <Link
+              key={n.to}
+              to={n.to}
+              onClick={() => setOpen(false)}
+              className="block border-b border-border py-4 text-lg"
+            >
               {n.label}
             </Link>
           ))}

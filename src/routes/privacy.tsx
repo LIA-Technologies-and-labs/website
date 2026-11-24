@@ -3,7 +3,13 @@ import { PageIntro } from "@/components/site/Section";
 import { pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ ...pageHead("Privacy", "Privacy for LIA Technologies & Labs. Draft pending legal review."), meta: [...pageHead("Privacy", "Draft pending legal review.").meta, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    ...pageHead("Privacy", "Privacy for LIA Technologies & Labs. Draft pending legal review."),
+    meta: [
+      ...pageHead("Privacy", "Draft pending legal review.").meta,
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: Page,
 });
 
