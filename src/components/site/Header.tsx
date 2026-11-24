@@ -14,6 +14,15 @@ export function Header() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
@@ -45,6 +54,7 @@ export function Header() {
             className="grid h-9 w-9 place-items-center rounded-md border border-border md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
             aria-label={open ? "Close menu" : "Open menu"}
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -52,9 +62,18 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-border px-6 pb-6 md:hidden" aria-label="Mobile">
+        <nav
+          id="mobile-navigation"
+          className="border-t border-border px-6 pb-6 md:hidden"
+          aria-label="Mobile"
+        >
           {[{ to: "/", label: "Home" } as const, ...nav].map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-lg">
+            <Link
+              key={n.to}
+              to={n.to}
+              onClick={() => setOpen(false)}
+              className="block border-b border-border py-4 text-lg"
+            >
               {n.label}
             </Link>
           ))}

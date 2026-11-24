@@ -10,7 +10,13 @@ export const serviceOptions = [
   "Not sure yet",
 ] as const;
 
-const optional = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
+const optional = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .transform((v) => (v ? v : undefined));
 
 export const inquirySchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your name").max(120),
@@ -21,7 +27,7 @@ export const inquirySchema = z.object({
   timeline: optional(60),
   description: z.string().trim().min(20, "Tell us a little more, at least 20 characters").max(5000),
   // Honeypot: real people never see or fill this field.
-  website: z.string().max(0, "Spam detected").optional(),
+  website: z.string().max(500).optional(),
 });
 
 export type InquiryInput = z.input<typeof inquirySchema>;

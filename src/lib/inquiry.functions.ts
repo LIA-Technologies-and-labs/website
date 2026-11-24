@@ -2,8 +2,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { inquirySchema } from "./inquiry";
 
 export const submitInquiry = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => inquirySchema.parse(d))
+  .validator((d: unknown) => inquirySchema.parse(d))
   .handler(async ({ data }) => {
+    // Silently accept submissions that fill the hidden honeypot without storing them.
+    if (data.website?.trim()) return { ok: true as const };
+
+    if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
+      return { ok: false as const, reason: "configuration" as const };
+    }
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("project_inquiries").insert({
       full_name: data.fullName,
@@ -15,8 +22,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
       description: data.description,
     });
     if (error) {
-      console.error("inquiry insert failed", error);
-      return { ok: false as const };
+      console.error("inquiry insert failed", error.code);
+      return { ok: false as const, reason: "submission" as const };
     }
     return { ok: true as const };
   });

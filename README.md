@@ -6,6 +6,12 @@ Official website for LIA Technologies & Labs, a technology consulting and softwa
 
 Install dependencies with `bun install`, then start the local development server with `bun run dev`.
 
+Run `bun run build`, `bun run test` and `bun run lint` before publishing changes. TypeScript can be checked with `bunx tsc --noEmit`.
+
 ## Environment
 
-Supabase powered inquiry submission requires `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY`. Set `DATABASE_URL` when running Drizzle database commands. Never expose the service role key in browser code.
+Inquiry submission requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on the server. The `project_inquiries` table must be created using the SQL in `drizzle/migrations/0000_migration.sql`. Set `DATABASE_URL` before running `bun run db:migrate` or `bun run db:generate`. Never expose the service role key in browser code.
+
+The inquiry form stores submissions in Supabase. It does not send email notifications yet. Configure the two server variables in the hosting provider before enabling submissions. A hidden honeypot provides basic bot filtering; add a managed challenge or server side rate limiting before expecting significant public traffic.
+
+The privacy and terms pages are drafts that need legal review. The public site domain and hosting provider are not recorded in this repository yet. Set those before adding canonical URLs, a sitemap or production deployment settings.

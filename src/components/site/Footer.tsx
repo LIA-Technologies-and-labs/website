@@ -15,7 +15,9 @@ export function Footer() {
           <ul className="mt-4 space-y-3">
             {nav.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="text-sm text-muted-foreground hover:text-foreground">{n.label}</Link>
+                <Link to={n.to} className="text-sm text-muted-foreground hover:text-foreground">
+                  {n.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -23,10 +25,22 @@ export function Footer() {
         <div>
           <p className="font-mono text-xs tracking-widest text-muted-foreground">COMPANY</p>
           <ul className="mt-4 space-y-3">
-            <li><Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground">Privacy</Link></li>
-            <li><Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground">Terms</Link></li>
+            <li>
+              <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground">
+                Terms
+              </Link>
+            </li>
             {site.socials.map((s) => (
-              <li key={s.href}><a href={s.href} className="text-sm text-muted-foreground hover:text-foreground">{s.label}</a></li>
+              <li key={s.href}>
+                <a href={s.href} className="text-sm text-muted-foreground hover:text-foreground">
+                  {s.label}
+                </a>
+              </li>
             ))}
           </ul>
         </div>
