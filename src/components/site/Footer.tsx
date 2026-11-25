@@ -5,7 +5,7 @@ import { nav, site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[1.5fr_1fr]">
         <div>
           <Logo />
           <p className="mt-6 max-w-xs text-sm text-muted-foreground">{site.tagline}</p>
@@ -18,28 +18,6 @@ export function Footer() {
                 <Link to={n.to} className="text-sm text-muted-foreground hover:text-foreground">
                   {n.label}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="font-mono text-xs tracking-widest text-muted-foreground">COMPANY</p>
-          <ul className="mt-4 space-y-3">
-            <li>
-              <Link to="/privacy" className="text-sm text-muted-foreground hover:text-foreground">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link to="/terms" className="text-sm text-muted-foreground hover:text-foreground">
-                Terms
-              </Link>
-            </li>
-            {site.socials.map((s) => (
-              <li key={s.href}>
-                <a href={s.href} className="text-sm text-muted-foreground hover:text-foreground">
-                  {s.label}
-                </a>
               </li>
             ))}
           </ul>

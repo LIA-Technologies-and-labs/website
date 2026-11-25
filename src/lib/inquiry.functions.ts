@@ -1,13 +1,21 @@
 import { createServerFn } from "@tanstack/react-start";
 import { inquirySchema } from "./inquiry";
 
+const inquiryAvailable = () =>
+  process.env["INQUIRY_ENABLED"] === "true" &&
+  Boolean(process.env["SUPABASE_URL"] && process.env["SUPABASE_SERVICE_ROLE_KEY"]);
+
+export const getInquiryAvailability = createServerFn({ method: "GET" }).handler(() => ({
+  enabled: inquiryAvailable(),
+}));
+
 export const submitInquiry = createServerFn({ method: "POST" })
   .validator((d: unknown) => inquirySchema.parse(d))
   .handler(async ({ data }) => {
     // Silently accept submissions that fill the hidden honeypot without storing them.
     if (data.website?.trim()) return { ok: true as const };
 
-    if (!process.env["SUPABASE_URL"] || !process.env["SUPABASE_SERVICE_ROLE_KEY"]) {
+    if (!inquiryAvailable()) {
       return { ok: false as const, reason: "configuration" as const };
     }
 

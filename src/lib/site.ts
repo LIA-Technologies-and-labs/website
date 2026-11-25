@@ -8,7 +8,6 @@ export const site = {
 
 export const nav = [
   { to: "/services", label: "Services" },
-  { to: "/work", label: "Our Work" },
   { to: "/labs", label: "Labs" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },

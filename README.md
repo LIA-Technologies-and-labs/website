@@ -10,7 +10,7 @@ Run `bun run build`, `bun run test` and `bun run lint` before publishing changes
 
 ## Environment
 
-Inquiry submission requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on the server. The `project_inquiries` table must be created using the SQL in `drizzle/migrations/0000_migration.sql`. Set `DATABASE_URL` before running `bun run db:migrate` or `bun run db:generate`. Never expose the service role key in browser code.
+Inquiry submission requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on the server. After the storage, privacy notice, and delivery checks are complete, set `INQUIRY_ENABLED=true` to show the form. Until then the contact page clearly says inquiries are unavailable. The `project_inquiries` table must be created using the SQL in `drizzle/migrations/0000_migration.sql`. Set `DATABASE_URL` before running `bun run db:migrate` or `bun run db:generate`. Never expose the service role key in browser code.
 
 The inquiry form stores submissions in Supabase. It does not send email notifications yet. Configure the two server variables in the hosting provider before enabling submissions. A hidden honeypot provides basic bot filtering; add a managed challenge or server side rate limiting before expecting significant public traffic.
 
@@ -18,4 +18,4 @@ The privacy and terms pages are drafts that need legal review. The public site d
 
 ## Deployment
 
-The application uses TanStack Start server rendering and server functions. `vite.config.ts` includes Nitro for a compatible server deployment; a static only host cannot run the inquiry function. Configure the Supabase server variables in the hosting provider before enabling submissions.
+The application uses TanStack Start server rendering and server functions. `vite.config.ts` includes the Netlify plugin, and `netlify.toml` sets the build output. A static only host cannot run the inquiry function. Configure the Supabase server variables in Netlify before enabling submissions.
