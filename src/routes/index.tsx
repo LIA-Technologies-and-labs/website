@@ -49,7 +49,7 @@ function Index() {
               <span>LIA</span>
             </div>
             <div className="grid-lines flex min-h-72 items-center justify-center px-4 sm:min-h-96">
-              <InfinityLine animated={false} className="w-full max-w-xl" />
+              <InfinityLine className="w-full max-w-xl" />
             </div>
             <div className="grid grid-cols-3 border-t border-border font-mono text-[10px] tracking-widest text-muted-foreground">
               {["LEGACY", "INFINITY", "AMBITION"].map((word, index) => (
