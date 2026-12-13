@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 type To = "/contact" | "/services" | "/labs" | "/work" | "/about";
+type LinkTarget = { to: To; href?: never } | { href: string; to?: never };
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
@@ -35,25 +36,36 @@ export function PageIntro({
   );
 }
 
-export function PrimaryLink({ to, children }: { to: To; children: ReactNode }) {
+export function PrimaryLink({ children, ...target }: LinkTarget & { children: ReactNode }) {
+  const className =
+    "inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90";
   return (
-    <Link
-      to={to}
-      className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-    >
-      {children}
-      <ArrowUpRight className="h-4 w-4" />
-    </Link>
+    target.href ? (
+      <a href={target.href} className={className}>
+        {children}
+        <ArrowUpRight className="h-4 w-4" />
+      </a>
+    ) : (
+      <Link to={target.to!} className={className}>
+        {children}
+        <ArrowUpRight className="h-4 w-4" />
+      </Link>
+    )
   );
 }
 
-export function SecondaryLink({ to, children }: { to: To; children: ReactNode }) {
+export function SecondaryLink({ children, ...target }: LinkTarget & { children: ReactNode }) {
+  const className =
+    "inline-flex items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-muted-foreground";
   return (
-    <Link
-      to={to}
-      className="inline-flex items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-muted-foreground"
-    >
-      {children}
-    </Link>
+    target.href ? (
+      <a href={target.href} className={className}>
+        {children}
+      </a>
+    ) : (
+      <Link to={target.to!} className={className}>
+        {children}
+      </Link>
+    )
   );
 }

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, PrimaryLink } from "@/components/site/Section";
 import { TeamGrid, type TeamMember } from "@/components/site/TeamGrid";
-import { pageHead } from "@/lib/site";
+import { pageHead, projectEmailLink } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -94,7 +94,7 @@ function About() {
       <section>
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-20 md:flex-row md:items-center">
           <p className="max-w-lg text-xl">Let's build something meaningful together.</p>
-          <PrimaryLink to="/contact">Let's Talk</PrimaryLink>
+          <PrimaryLink href={projectEmailLink}>Let's Talk</PrimaryLink>
         </div>
       </section>
     </>

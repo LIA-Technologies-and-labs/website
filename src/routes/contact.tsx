@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Eyebrow } from "@/components/site/Section";
 import { inquirySchema, serviceOptions, type InquiryInput } from "@/lib/inquiry";
-import { pageHead } from "@/lib/site";
+import { pageHead, projectEmailLink, site } from "@/lib/site";
 import { getInquiryAvailability, submitInquiry } from "@/lib/inquiry.functions";
 
 export const Route = createFileRoute("/contact")({
@@ -82,6 +82,12 @@ function Contact() {
                 ? "Share what you are working on, where things feel stuck and what a useful next step would look like. We will use your note to understand the project and follow up with you."
                 : "We are preparing a reliable way to receive project inquiries. The form will appear here when it is ready."}
             </p>
+            <p className="mt-5 text-sm text-muted-foreground">
+              Prefer email?{" "}
+              <a href={projectEmailLink} className="text-violet-soft underline underline-offset-4">
+                {site.email}
+              </a>
+            </p>
             {enabled && (
               <div className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
                 <p className="font-mono text-xs tracking-widest">WHAT HAPPENS NEXT</p>
@@ -100,9 +106,12 @@ function Contact() {
               </p>
               <h2 className="mt-5 text-2xl font-medium">Our contact channel is being set up.</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Please check back soon. We will enable the form when it can securely deliver your
-                message.
+                Email us directly and we will get back to you about your project.
               </p>
+              <a href={projectEmailLink} className="mt-6 inline-flex rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">
+                Email LIA Technologies &amp; Labs
+                <ArrowUpRight className="ml-2 h-4 w-4" />
+              </a>
             </div>
           )}
           {enabled && (

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, PrimaryLink } from "@/components/site/Section";
-import { pageHead } from "@/lib/site";
+import { pageHead, projectEmailLink } from "@/lib/site";
 
 export const Route = createFileRoute("/work")({
   head: () =>
@@ -68,7 +68,7 @@ function Work() {
                 Tell us about it and we can talk through a practical next step.
               </p>
             </div>
-            <PrimaryLink to="/contact">Start a Project</PrimaryLink>
+            <PrimaryLink href={projectEmailLink}>Start a Project</PrimaryLink>
           </div>
         </div>
       </section>

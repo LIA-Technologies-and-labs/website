@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
-import { nav, site } from "@/lib/site";
+import { nav, projectEmailLink, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -20,6 +20,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+          <li>
+            <a href={projectEmailLink} className="text-sm text-muted-foreground hover:text-foreground">
+              Contact
+            </a>
+          </li>
           </ul>
         </div>
       </div>

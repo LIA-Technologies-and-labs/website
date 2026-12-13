@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { nav } from "@/lib/site";
+import { nav, projectEmailLink } from "@/lib/site";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -42,14 +42,17 @@ export function Header() {
               {n.label}
             </Link>
           ))}
+          <a href={projectEmailLink} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            Contact
+          </a>
         </nav>
         <div className="flex items-center gap-3">
-          <Link
-            to="/contact"
+          <a
+            href={projectEmailLink}
             className="hidden rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:inline-flex"
           >
             Let's Talk
-          </Link>
+          </a>
           <button
             className="grid h-9 w-9 place-items-center rounded-md border border-border md:hidden"
             onClick={() => setOpen((o) => !o)}
@@ -77,13 +80,16 @@ export function Header() {
               {n.label}
             </Link>
           ))}
-          <Link
-            to="/contact"
+          <a href={projectEmailLink} onClick={() => setOpen(false)} className="block border-b border-border py-4 text-lg">
+            Contact
+          </a>
+          <a
+            href={projectEmailLink}
             onClick={() => setOpen(false)}
             className="mt-6 flex justify-center rounded-md bg-primary px-4 py-3 font-medium text-primary-foreground"
           >
             Let's Talk
-          </Link>
+          </a>
         </nav>
       )}
     </header>

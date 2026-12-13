@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InfinityLine } from "@/components/site/Infinity";
 import { Eyebrow, SecondaryLink } from "@/components/site/Section";
-import { pageHead } from "@/lib/site";
+import { pageHead, projectEmailLink } from "@/lib/site";
 
 export const Route = createFileRoute("/labs")({
   head: () =>
@@ -72,7 +72,7 @@ function Labs() {
       <section>
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 py-20 md:flex-row md:items-center">
           <p className="max-w-lg text-xl">Interested in exploring an idea with us?</p>
-          <SecondaryLink to="/contact">Get in touch</SecondaryLink>
+          <SecondaryLink href={projectEmailLink}>Get in touch</SecondaryLink>
         </div>
       </section>
     </>

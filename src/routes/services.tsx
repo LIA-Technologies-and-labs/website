@@ -1,6 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro, PrimaryLink } from "@/components/site/Section";
-import { pageHead, services } from "@/lib/site";
+import { pageHead, projectEmailLink, services } from "@/lib/site";
 
 export const Route = createFileRoute("/services")({
   head: () =>
@@ -101,12 +101,12 @@ function Services() {
                     </div>
                   ))}
                 </dl>
-                <Link
-                  to="/contact"
+                <a
+                  href={projectEmailLink}
                   className="mt-5 inline-flex text-sm text-violet-soft underline-offset-4 hover:underline"
                 >
                   Talk through this service
-                </Link>
+                </a>
               </div>
             </article>
           ))}
@@ -129,7 +129,7 @@ function Services() {
             </p>
           </div>
           <div className="md:justify-self-end md:self-end">
-            <PrimaryLink to="/contact">Request a Consultation</PrimaryLink>
+            <PrimaryLink href={projectEmailLink}>Request a Consultation</PrimaryLink>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { InfinityLine } from "@/components/site/Infinity";
 import { Eyebrow, PrimaryLink, SecondaryLink } from "@/components/site/Section";
-import { pageHead, services } from "@/lib/site";
+import { pageHead, projectEmailLink, services } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -39,7 +39,7 @@ function Index() {
               them.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <PrimaryLink to="/contact">Discuss a project</PrimaryLink>
+              <PrimaryLink href={projectEmailLink}>Discuss a project</PrimaryLink>
               <SecondaryLink to="/services">Explore services</SecondaryLink>
             </div>
           </div>
@@ -151,12 +151,12 @@ function Index() {
               What are you trying to make possible?
             </h2>
           </div>
-          <Link
-            to="/contact"
+          <a
+            href={projectEmailLink}
             className="inline-flex w-fit items-center gap-3 border-b border-background pb-2 text-lg font-medium hover:gap-5"
           >
             Tell us about it <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </section>
     </>

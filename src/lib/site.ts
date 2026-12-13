@@ -2,15 +2,17 @@ export const site = {
   name: "LIA Technologies & Labs",
   tagline: "Where Ambition Meets Infinity.",
   // Fill these in once real profiles and contact details exist. Empty values stay hidden.
-  email: "",
+  email: "liatechlabs@gmail.com",
   socials: [] as { label: string; href: string }[],
 };
+
+export const projectEmailLink =
+  "mailto:liatechlabs@gmail.com?subject=Project%20inquiry%20for%20LIA%20Technologies%20%26%20Labs";
 
 export const nav = [
   { to: "/services", label: "Services" },
   { to: "/labs", label: "Labs" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
 export const services = [
